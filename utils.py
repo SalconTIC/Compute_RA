@@ -1,11 +1,21 @@
 import streamlit as st
 
 # Función para convertir fracciones o decimales a float
-def parse_value(value):
+# def parse_value(value):
+#     try:
+#         return float(eval(str(value)))
+#     except:
+#         return 0.0
+def parse_value(x):
+    if isinstance(x, (int, float)):
+        return float(x)
     try:
-        return float(eval(str(value)))
-    except:
-        return 0.0
+        if '/' in str(x):
+            num, den = x.split('/')
+            return float(num) / float(den)
+        return float(x)
+    except Exception:
+        return 0.0 # Valor por defecto en caso de error de escritura
     
 # Función para calcular la altura dinámica y evitar scroll
 def get_table_height(df, extra=0):
